@@ -1,0 +1,20 @@
+# Build & cache artifacts
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+
+# Native platform artifacts not needed for Web build
+android/.gradle/
+android/app/build/
+ios/Pods/
+ios/.symlinks/
+
+# Git & IDE
+.git
+.gitignore
+.idea
+.vscode
+*.iml

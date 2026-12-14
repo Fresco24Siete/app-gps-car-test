@@ -1,0 +1,12 @@
+# Git & IDE
+.git
+.gitignore
+.idea
+.vscode
+
+# Binaries & test artifacts
+server
+*.exe
+*.out
+*.test
+coverage.*
