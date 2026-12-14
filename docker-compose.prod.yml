@@ -1,0 +1,36 @@
+services:
+  backend:
+    container_name: gps-car-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      PORT: "8080"
+      GIN_MODE: release
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    networks:
+      - default
+      - promotek_proxy_net
+    restart: unless-stopped
+
+  frontend:
+    container_name: gps-car-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - default
+      - promotek_proxy_net
+    restart: unless-stopped
+
+networks:
+  promotek_proxy_net:
+    external: true

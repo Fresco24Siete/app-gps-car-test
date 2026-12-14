@@ -75,11 +75,11 @@ Para usar la app en dos teléfonos físicos conectados a la misma red Wi-Fi (LAN
    flutter pub get
    flutter run
    ```
-5. En la pantalla inicial de la app en ambos teléfonos, configura la URL del servidor WebSocket apuntando a la IP local de tu PC:
+5. En la pantalla inicial de la app en ambos teléfonos, configura la URL del servidor WebSocket apuntando a la IP local de tu PC o al servidor en producción:
    ```text
    ws://<IP_LOCAL>:8080/ws
    ```
-   *(Ejemplo: `ws://192.168.1.50:8080/ws`)*
+   *(Producción VPS: `wss://gps.fresco24siete.tech/ws` — Web: `https://gps.fresco24siete.tech`)*
 6. En el teléfono del vehículo selecciona **Soy Carro** (con permisos de ubicación habilitados) y en tu teléfono selecciona **Soy Dueño**.
 
 ---
